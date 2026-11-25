@@ -1,0 +1,49 @@
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install Docker, Docker Compose and Git
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+      - git
+    state: present
+
+- name: Enable and start Docker service
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Create project directory
+  ansible.builtin.file:
+    path: "{{ project_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Clone frontend repository version 2.0
+  ansible.builtin.git:
+    repo: "{{ frontend_repo }}"
+    dest: "{{ project_dir }}/frontend"
+    version: "{{ frontend_version }}"
+
+- name: Clone backend repository version 2.0
+  ansible.builtin.git:
+    repo: "{{ backend_repo }}"
+    dest: "{{ project_dir }}/backend"
+    version: "{{ backend_version }}"
+
+- name: Clone DevOps repository
+  ansible.builtin.git:
+    repo: "{{ devops_repo }}"
+    dest: "{{ project_dir }}/DevOps"
+    version: main
+
+- name: Create data file
+  ansible.builtin.file:
+    path: "{{ project_dir }}/data.txt"
+    state: touch
+    mode: "0666"

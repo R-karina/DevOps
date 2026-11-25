@@ -1,0 +1,8 @@
+---
+ansible_python_interpreter: /usr/bin/python3.13
+project_dir: /opt/microservices
+frontend_repo: "https://github.com/R-karina/frontend.git"
+backend_repo: "https://github.com/R-karina/backend.git"
+devops_repo: "https://github.com/R-karina/DevOps.git"
+frontend_version: "v2.0"
+backend_version: "v2.0"

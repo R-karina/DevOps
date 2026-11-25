@@ -1,0 +1,15 @@
+---
+- name: Deploy microservices
+  ansible.builtin.import_tasks: subtasks/deploy.yml
+  tags:
+    - deploy
+
+- name: Start microservices
+  ansible.builtin.import_tasks: subtasks/start.yml
+  tags:
+    - start
+
+- name: Stop microservices
+  ansible.builtin.import_tasks: subtasks/stop.yml
+  tags:
+    - stop

@@ -1,0 +1,7 @@
+---
+- name: Configure and manage microservices
+  hosts: all
+  become: true
+
+  roles:
+    - role1

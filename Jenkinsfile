@@ -18,10 +18,7 @@ pipeline {
                         tags: 'deploy',
                         become: true,
                         extraVars: [
-                            ansible_become_password: [
-                                value: env.SUDO_PASS,
-                                hidden: true
-                            ]
+                            ansible_become_password: env.SUDO_PASS
                         ]
                     )
                 }
